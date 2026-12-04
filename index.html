@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>圖片顯示測試</title>
+<style>
+img{
+    max-width:100%;
+    max-height:500px;
+}
+</style>
+</head>
+<body>
+
+<h1>圖片顯示測試</h1>
+
+<input
+type="file"
+id="imageInput"
+accept="image/*">
+
+<button onclick="showImage()">
+顯示圖片
+</button>
+
+<br><br>
+
+<img id="preview">
+
+<script>
+
+function showImage(){
+
+    const file =
+    document
+    .getElementById("imageInput")
+    .files[0];
+
+    if(!file){
+
+        alert("請先選圖片");
+
+        return;
+
+    }
+
+    const reader =
+    new FileReader();
+
+    reader.onload =
+    function(e){
+
+        document
+        .getElementById("preview")
+        .src =
+        e.target.result;
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+</script>
+
+</body>
+</html>
+
